@@ -27,7 +27,7 @@ else
   sed "s#@OVERLAYS@#$HERE/overlay $W/overlay2#" "$HERE/buildroot.defconfig" > "$W/br.defconfig"
   make -C "$W/buildroot-$BR_VERSION" O="$BO" BR2_DEFCONFIG="$W/br.defconfig" defconfig
   grep -qx BR2_TOOLCHAIN_BUILDROOT_MUSL=y "$BO/.config" || { echo "Buildroot did not accept musl"; exit 1; }
-  for want in BR2_RISCV_ISA_RVM=y BR2_RISCV_ISA_RVA=y BR2_RISCV_32=y BR2_RISCV_ABI_ILP32=y; do grep -qx "$want" "$BO/.config" || { echo "Buildroot config lacks $want"; exit 1; }; done
+  for want in BR2_PACKAGE_PYTHON3=y BR2_PACKAGE_GIT=y BR2_RISCV_ISA_RVM=y BR2_RISCV_ISA_RVA=y BR2_RISCV_32=y BR2_RISCV_ABI_ILP32=y; do grep -qx "$want" "$BO/.config" || { echo "Buildroot config lacks $want"; exit 1; }; done
   for unwanted in BR2_RISCV_ISA_RVC=y BR2_RISCV_ISA_RVF=y; do ! grep -qx "$unwanted" "$BO/.config" || { echo "Buildroot config has $unwanted"; exit 1; }; done
   echo "--- effective Buildroot arch/libc:"; grep -E '^BR2_(TOOLCHAIN_BUILDROOT_[A-Z]+|RISCV_ISA_RV[A-Z]+|GCC_TARGET_ARCH|GCC_TARGET_ABI|RISCV_32)=' "$BO/.config"
   make -C "$BO" -j"$JOBS" toolchain
