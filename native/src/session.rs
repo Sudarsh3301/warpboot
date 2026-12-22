@@ -15,7 +15,7 @@ use std::{collections::HashMap, io::{BufRead, Read, Write}, sync::{Arc, Mutex}, 
 const CHUNK: u32 = 20_000;
 /// Runs in the guest on its console: reads "id length" and a command, runs it, prints RS id exit-code RS. Commands share
 /// one shell, so cd and variables stay. If a command ends that shell (exit, a syntax error), the outer loop says so and starts another.
-const SERVER: &str = r#"stty raw -echo; printf "\036x 0\036"; while :; do sh -c 'while read -r id n; do eval "$(head -c $n)" </dev/null; printf "\036$id $?\036"; done'; printf "\036x $?\036"; done"#;
+const SERVER: &str = r#"stty raw -echo; export LS_COLORS=none TERM=dumb; printf "\036x 0\036"; while :; do sh -c 'while read -r id n; do eval "$(head -c $n)" </dev/null; printf "\036$id $?\036"; done'; printf "\036x $?\036"; done"#;
 const RS: u8 = 0x1e;
 
 type Page = Arc<[u32]>;

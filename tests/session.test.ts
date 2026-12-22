@@ -15,6 +15,7 @@ const run = async (m: number, command: string) => { const r = await s.exec(m, co
 test('exec: output, exit code, one shell, awkward commands', { skip }, async () => {
   const m = await s.fork(start);
   assert.deepEqual(await run(m, 'echo $((6*7)); echo err >&2; false'), [1, '42\nerr\n']);
+  assert.deepEqual(await run(m, 'ls -d /tmp'), [0, '/tmp\n']);     // no colours
   assert.deepEqual(await run(m, 'cat /note'), [0, 'from the host\n']);
   assert.deepEqual(await run(m, 'cd /tmp; X=5'), [0, '']);
   assert.deepEqual(await run(m, 'pwd; echo $X'), [0, '/tmp\n5\n']);
